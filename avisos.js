@@ -302,7 +302,7 @@
         await atualizarTela();
     });
 
-    for (let h = 5; h <= 22; h++) {
+    for (let h = 0; h <= 23; h++) {
         const opcao = document.createElement("option");
         opcao.value = String(h);
         opcao.textContent = formatarHora(h);
