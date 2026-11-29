@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Elos</title>
+
+    <link rel="icon" type="image/png" href="./elos-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#fdbdcb">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Elos">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="stylesheet" href="style.css">
+    <script src="storage.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="backup.js" defer></script>
+    <script src="avisos.js" defer></script>
+    <script src="pwa.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <div class="cabecalho-conteudo">
+            <div class="identidade-elos">
+                <h1>elos</h1>
+                <p>Cuide dos vínculos que importam.</p>
+            </div>
+
+            <img
+                src="./elos-icon.png"
+                alt="Símbolo do Elos"
+                class="icone-marca"
+                width="108"
+                height="108"
+            >
+        </div>
+    </header>
+
+    <main>
+        <section id="painel-lembretes">
+            <h2>Lembretes</h2>
+
+            <p class="descricao-lembretes">
+                Contatos pendentes e eventos dos próximos 7 dias.
+            </p>
+
+            <div id="lista-lembretes"></div>
+
+            <div class="avisos-celular" id="avisos-celular" hidden>
+                <div class="avisos-linha">
+                    <button id="alternar-avisos" type="button">Ativar avisos neste aparelho</button>
+
+                    <label for="hora-aviso" id="rotulo-hora-aviso">Horário</label>
+                    <select id="hora-aviso"></select>
+                </div>
+
+                <p id="estado-avisos" role="status"></p>
+            </div>
+        </section>
+
+        <section id="painel">
+
+            <div class="cabecalho-painel">
+                <h2>Meus vínculos</h2>
+
+                <button id="adicionar-vinculo" type="button">
+                    Adicionar vínculo
+                </button>
+            </div>
+
+            <div class="acoes-backup">
+                <button id="exportar-dados" type="button">Exportar backup</button>
+                <button id="importar-dados" type="button">Importar backup</button>
+                <input type="file" id="arquivo-importacao" accept=".json,.txt" hidden>
+            </div>
+
+            <form id="formulario-vinculo" hidden>
+                <h3 id="titulo-formulario">Novo vínculo</h3>
+
+                <label for="nome">Nome</label>
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Nome da pessoa"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="relacao">Relação</label>
+                <input
+                    type="text"
+                    id="relacao"
+                    placeholder="Amiga, irmã, colega..."
+                    maxlength="100"
+                    required
+                >
+
+                <label for="frequencia">
+                    Frequência de contato (dias)
+                </label>
+                <input
+                    type="number"
+                    id="frequencia"
+                    min="1"
+                    step="1"
+                    placeholder="Ex.: 7"
+                    required
+                >
+
+                <label for="aniversario">
+                    Data de nascimento (opcional)
+                </label>
+                <input
+                    type="date"
+                    id="aniversario"
+                >
+
+                <label for="observacoes">
+                    Informações pessoais (opcional)
+                </label>
+                <textarea
+                    id="observacoes"
+                    placeholder="Interesses, particularidades, preferências..."
+                    maxlength="500"
+                    rows="4"
+                ></textarea>
+
+                <div class="acoes-formulario">
+                    <button type="submit" id="salvar-vinculo">
+                        Salvar vínculo
+                    </button>
+
+                    <button type="button" id="cancelar-vinculo">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+
+            <div class="barra-ordenacao">
+                <label for="ordenar-vinculos">Ordenar por</label>
+                <select id="ordenar-vinculos">
+                    <option value="prazo">Prazo de contato</option>
+                    <option value="cadastro">Ordem de cadastro</option>
+                    <option value="nome">Nome</option>
+                </select>
+            </div>
+
+            <div id="lista-vinculos" aria-live="polite">
+                <p>Nenhum vínculo cadastrado ainda.</p>
+            </div>
+
+        </section>
+    </main>
+
+    <dialog id="dialogo-senha">
+        <div class="dialogo-conteudo">
+            <h3 id="dialogo-titulo"></h3>
+            <p id="dialogo-texto"></p>
+
+            <label for="dialogo-senha-1">Senha</label>
+            <input type="password" id="dialogo-senha-1" autocomplete="off">
+
+            <div id="dialogo-repetir-bloco">
+                <label for="dialogo-senha-2">Repita a senha</label>
+                <input type="password" id="dialogo-senha-2" autocomplete="off">
+            </div>
+
+            <p id="dialogo-erro" role="alert"></p>
+
+            <div class="dialogo-acoes">
+                <button id="dialogo-ok" type="button">Confirmar</button>
+                <button id="dialogo-sem-senha" type="button" hidden>Exportar sem senha</button>
+                <button id="dialogo-cancelar" type="button">Cancelar</button>
+            </div>
+        </div>
+    </dialog>
+</body>
+</html>
