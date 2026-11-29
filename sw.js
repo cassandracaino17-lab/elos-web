@@ -6,7 +6,7 @@
  * ficam no IndexedDB e nunca passam por aqui.
  * Ao publicar uma nova versão do app, aumente VERSAO.
  */
-const VERSAO = "elos-v5";
+const VERSAO = "elos-v6";
 
 const ARQUIVOS = [
     "./",
