@@ -1,11 +1,5 @@
 "use strict";
 
-/*
- * Avisos de contatos com o app fechado (notificações push).
- * O servidor recebe apenas: o endereço de entrega do aparelho, o horário
- * escolhido e uma lista de dias com um texto genérico. Nomes, relações e
- * observações nunca saem do aparelho.
- */
 (function() {
     const CHAVE_PUBLICA = "BIyiW8uriJSBICG0IYXbm--hNNkiBNn7FHDgUGe0r5AiUFlLKCQ2H0KzzYp2XhqbqtqqcTyzHCHZLqlnIp3BlPA";
     const ENDERECO_API = "/api/registrar";
@@ -18,8 +12,6 @@
     const botao = document.getElementById("alternar-avisos");
     const seletorHora = document.getElementById("hora-aviso");
     const estado = document.getElementById("estado-avisos");
-
-    // ---------- Datas (sempre no calendário local do aparelho) ----------
 
     function paraTexto(data) {
         const p = function(n) { return String(n).padStart(2, "0"); };
@@ -48,13 +40,10 @@
     function ehAniversarioNoDia(dataBase, dia) {
         if (!dataBase) { return false; }
         if (mesEDia(dataBase) === mesEDia(dia)) { return true; }
-        // quem nasceu em 29/02 comemora em 28/02 nos anos não bissextos
         return mesEDia(dataBase) === "02-29" &&
             mesEDia(dia) === "02-28" &&
             !bissexto(Number(dia.slice(0, 4)));
     }
-
-    // ---------- Lista de avisos ----------
 
     function plural(n, singular, pluralTexto) {
         return `${n} ${n === 1 ? singular : pluralTexto}`;
@@ -117,8 +106,6 @@
         return avisos;
     }
 
-    // ---------- Navegador e servidor ----------
-
     function chaveParaBytes(texto) {
         const base64 = texto.replace(/-/g, "+").replace(/_/g, "/");
         const preenchido = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
@@ -149,9 +136,7 @@
             if (Number.isInteger(h) && h >= 0 && h <= 23 && localStorage.getItem(CHAVE_HORA) !== null) {
                 return h;
             }
-        } catch {
-            // sem armazenamento: usa o padrão
-        }
+        } catch {}
         return HORA_PADRAO;
     }
 
@@ -173,7 +158,7 @@
 
         if (!resposta.ok) {
             let detalhe = "";
-            try { detalhe = (await resposta.json()).erro || ""; } catch { /* sem detalhe */ }
+            try { detalhe = (await resposta.json()).erro || ""; } catch {}
             throw new Error(detalhe || `O servidor respondeu ${resposta.status}.`);
         }
     }
@@ -190,8 +175,6 @@
             avisos: await calcularAvisos()
         });
     }
-
-    // ---------- Tela ----------
 
     function mostrar(texto) {
         estado.textContent = texto;
@@ -238,7 +221,6 @@
     }
 
     async function ativar() {
-        // O pedido de permissão precisa vir direto do toque do usuário.
         const permissao = await Notification.requestPermission();
 
         if (permissao !== "granted") {
@@ -276,9 +258,7 @@
 
         try {
             await enviarAoServidor("DELETE", { assinatura: { endpoint: dados.endpoint } });
-        } catch {
-            // O aparelho já parou de receber; o servidor limpa o registro sozinho.
-        }
+        } catch {}
     }
 
     botao.addEventListener("click", async function() {
@@ -314,9 +294,7 @@
     seletorHora.addEventListener("change", async function() {
         try {
             localStorage.setItem(CHAVE_HORA, seletorHora.value);
-        } catch {
-            // a escolha vale só nesta sessão
-        }
+        } catch {}
 
         try {
             await sincronizar();
@@ -326,15 +304,12 @@
         }
     });
 
-    // Mantém o servidor em dia sempre que os dados mudam ou o app é aberto.
     let espera = null;
 
     function agendarSincronizacao() {
         clearTimeout(espera);
         espera = setTimeout(function() {
-            sincronizar().catch(function() {
-                // Sem internet agora: tenta de novo na próxima abertura.
-            });
+            sincronizar().catch(function() {});
         }, 1500);
     }
 
