@@ -1,11 +1,5 @@
 "use strict";
 
-/*
- * Elos Web — service worker.
- * Guarda os arquivos do app para uso offline. Os dados do usuário
- * ficam no IndexedDB e nunca passam por aqui.
- * Ao publicar uma nova versão do app, aumente VERSAO.
- */
 const VERSAO = "elos-v6";
 
 const ARQUIVOS = [
@@ -47,8 +41,6 @@ self.addEventListener("activate", function(evento) {
     );
 });
 
-// Responde do cache e atualiza em segundo plano (a nova versão
-// aparece na abertura seguinte).
 self.addEventListener("fetch", function(evento) {
     const pedido = evento.request;
 
@@ -88,8 +80,6 @@ self.addEventListener("fetch", function(evento) {
     );
 });
 
-// ---------- Avisos (notificações com o app fechado) ----------
-
 self.addEventListener("push", function(evento) {
     let titulo = "Elos";
     let texto = "Você tem contatos para fazer hoje.";
@@ -98,11 +88,8 @@ self.addEventListener("push", function(evento) {
         const dados = evento.data ? evento.data.json() : null;
         if (dados && typeof dados.titulo === "string") { titulo = dados.titulo; }
         if (dados && typeof dados.texto === "string") { texto = dados.texto; }
-    } catch {
-        // mantém o texto padrão
-    }
+    } catch {}
 
-    // O iPhone exige que todo push mostre uma notificação.
     evento.waitUntil(
         self.registration.showNotification(titulo, {
             body: texto,
