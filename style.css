@@ -1,4 +1,3 @@
-
 :root {
     --rosa-base: #fdbdcb;
     --rosa-fundo: #fbe0e6;
@@ -557,8 +556,6 @@ select:focus-visible {
     }
 }
 
-/* ---------- Backup (ações secundárias) ---------- */
-
 .acoes-backup {
     display: flex;
     flex-wrap: wrap;
@@ -593,8 +590,6 @@ select:focus-visible {
         flex: 1;
     }
 }
-
-/* ---------- Ordenação, contagem regressiva e exclusão de contatos ---------- */
 
 .barra-ordenacao {
     display: flex;
@@ -662,8 +657,6 @@ select:focus-visible {
     background-color: #f7bec9;
 }
 
-/* ---------- Adaptação para telas grandes, tablets, celulares e toque ---------- */
-
 html {
     -webkit-text-size-adjust: 100%;
 }
@@ -682,7 +675,6 @@ main {
     padding-right: max(24px, env(safe-area-inset-right));
 }
 
-/* Telas grandes: cartões em duas colunas */
 @media (min-width: 1000px) {
     #lista-vinculos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -694,7 +686,6 @@ main {
     }
 }
 
-/* Tablets */
 @media (max-width: 900px) {
     .cabecalho-conteudo {
         padding: 16px 24px;
@@ -711,7 +702,6 @@ main {
     }
 }
 
-/* Celulares */
 @media (max-width: 600px) {
     .cabecalho-conteudo {
         gap: 14px;
@@ -757,7 +747,6 @@ main {
     }
 }
 
-/* Aparelhos de toque: alvos maiores e sem zoom automático ao digitar */
 @media (pointer: coarse) {
     button,
     .acoes-backup button {
@@ -781,7 +770,6 @@ main {
     }
 }
 
-/* Celular: botões do cartão alinhados e de mesma largura */
 @media (max-width: 600px) {
     .acoes-vinculo button {
         padding: 12px 8px;
@@ -796,7 +784,6 @@ main {
     }
 }
 
-/* Campos de data: o navegador do celular dá largura própria ao campo e ignora a do formulário */
 #formulario-vinculo,
 .formulario-interacao,
 .formulario-evento {
@@ -835,8 +822,6 @@ input[type="date"]::-webkit-datetime-edit {
 input[type="date"]::-webkit-datetime-edit-fields-wrapper {
     padding: 0;
 }
-
-/* ---------- Janela de senha do backup ---------- */
 
 #dialogo-senha {
     margin: auto;
@@ -937,8 +922,6 @@ input[type="date"]::-webkit-datetime-edit-fields-wrapper {
 .dialogo-acoes button:disabled {
     opacity: 0.6;
 }
-
-/* ---------- Avisos no aparelho (notificações) ---------- */
 
 .avisos-celular {
     margin-top: 18px;
