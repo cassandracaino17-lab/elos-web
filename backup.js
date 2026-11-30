@@ -1,11 +1,5 @@
 "use strict";
 
-/*
- * Exportação e importação manual de backup.
- * - Com senha: AES-256-GCM, chave derivada da senha por PBKDF2-SHA256.
- * - Sem senha: JSON aberto, no mesmo formato do Elos desktop.
- * A senha nunca é guardada nem enviada a lugar nenhum.
- */
 (function() {
     const FORMATO = "elos-backup-criptografado";
     const ITERACOES = 600000;
@@ -44,8 +38,6 @@
         link.remove();
         setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
     }
-
-    // ---------- Criptografia ----------
 
     function paraBase64(bytes) {
         let texto = "";
@@ -137,8 +129,6 @@
         return JSON.parse(new TextDecoder().decode(aberto));
     }
 
-    // ---------- Janela de senha ----------
-
     function pedirSenha(opcoes) {
         return new Promise(function(resolve) {
             let ocupado = false;
@@ -177,7 +167,6 @@
 
             async function executar(funcao) {
                 definirOcupado(true);
-                // dá tempo de o navegador pintar o aviso antes do cálculo pesado
                 await new Promise(function(r) { setTimeout(r, 30); });
 
                 let erro;
@@ -252,8 +241,6 @@
         });
     }
 
-    // ---------- Exportar ----------
-
     botaoExportar.addEventListener("click", async function() {
         try {
             const dados = await window.elosBanco.carregar();
@@ -292,8 +279,6 @@
             alert("Não foi possível exportar os dados.\n\n" + erro.message);
         }
     });
-
-    // ---------- Importar ----------
 
     botaoImportar.addEventListener("click", function() {
         campoArquivo.click();
