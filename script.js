@@ -932,8 +932,6 @@ function compararNomes(a, b) {
     );
 }
 
-// Mantém o índice original de cada vínculo: editar, excluir e
-// registrar contato continuam apontando para o vínculo certo.
 function obterOrdemExibicao() {
     const modo = seletorOrdenacao
         ? seletorOrdenacao.value
@@ -1314,14 +1312,12 @@ try {
         seletorOrdenacao.value = salvo;
     }
 } catch {
-    // Sem armazenamento disponível: segue com a ordenação padrão.
 }
 
 seletorOrdenacao.addEventListener("change", function() {
     try {
         localStorage.setItem("elos-ordenacao", seletorOrdenacao.value);
     } catch {
-        // Preferência não será lembrada, mas a ordenação funciona.
     }
 
     atualizarLista();
