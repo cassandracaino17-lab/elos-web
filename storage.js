@@ -1,11 +1,5 @@
 "use strict";
 
-/*
- * Elos Web — camada de armazenamento (IndexedDB).
- * Expõe window.elosBanco com a mesma interface do Elos desktop
- * (carregar / salvar), então o script.js funciona sem mudanças.
- * Os dados ficam apenas neste dispositivo e navegador.
- */
 (function() {
     const NOME_BANCO = "elos";
     const VERSAO = 1;
@@ -65,7 +59,6 @@
         });
     }
 
-    // Normaliza para o mesmo formato que o banco SQLite devolvia.
     function normalizar(v) {
         return {
             nome: v.nome,
@@ -147,7 +140,6 @@
         });
     }
 
-    // Substitui tudo em uma única transação: ou grava tudo, ou nada.
     async function salvar(vinculos) {
         validarVinculos(vinculos);
         const db = await abrirBanco();
@@ -170,7 +162,6 @@
         });
     }
 
-    // Pede ao navegador para não apagar os dados sob pressão de espaço.
     if (navigator.storage && navigator.storage.persist) {
         navigator.storage.persist().catch(function() {});
     }
